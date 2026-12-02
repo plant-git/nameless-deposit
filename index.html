@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>홍길동 &amp; 김영희 결혼합니다</title>
+<meta name="description" content="2027년 5월 15일 토요일 오후 2시, 예시웨딩홀 3층 그랜드홀에서 결혼합니다.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="홍길동 &amp; 김영희 결혼합니다">
+<meta property="og:description" content="2027년 5월 15일 토요일 오후 2시 · 예시웨딩홀">
+<link rel="preload" href="assets/fonts/Pretendard-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<!-- 1. 커버 -->
+<header class="cover" id="cover">
+  <img src="assets/img/04.webp" alt="다정하게 기대어 웃는 신랑과 신부" fetchpriority="high">
+  <div class="cover-txt">
+    <h1 class="cover-en" data-bind="coverEn"></h1>
+    <p class="cover-kr" data-bind="coverKr"></p>
+    <p class="cover-info" data-bind="coverInfo"></p>
+    <a class="cover-scroll" href="#invitation" aria-label="아래로 스크롤">SCROLL ↓</a>
+  </div>
+</header>
+
+<main>
+
+<!-- 2. 인사말 -->
+<section id="invitation" class="greet">
+  <div class="wrap">
+    <h2 class="st reveal">INVITATION</h2>
+    <p class="sk reveal">초대합니다</p>
+    <div class="greet-cols">
+      <div class="greet-ph pc-only reveal"><img src="assets/img/02.webp" alt="웨딩드레스를 입은 신부" loading="lazy"></div>
+      <div class="greet-txt reveal">
+        <div id="greeting"></div>
+        <div class="parents" id="parents"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 갤러리 -->
+<section id="gallery">
+  <div class="wrap">
+    <h2 class="st reveal">GALLERY</h2>
+    <p class="sk reveal">갤러리</p>
+    <div class="grid reveal" id="grid"></div>
+    <p class="hint">사진을 누르면 크게 볼 수 있어요</p>
+  </div>
+</section>
+
+<!-- 4. 동영상 -->
+<section id="story">
+  <div class="wrap">
+    <h2 class="st reveal">OUR STORY</h2>
+    <p class="sk reveal">우리의 이야기</p>
+    <div class="video reveal" id="videoBox">
+      <video id="video" preload="none" playsinline poster="assets/video/poster.jpg">
+        <source src="assets/video/wedding.mp4" type="video/mp4">
+      </video>
+      <button class="play" id="playBtn" type="button" aria-label="동영상 재생"><i></i></button>
+    </div>
+    <p class="vnote">재생 버튼을 누르면 음악과 함께 재생됩니다</p>
+  </div>
+</section>
+
+<!-- 5. 예식 일시·장소 -->
+<section id="wedding">
+  <div class="wrap">
+    <h2 class="st reveal">WEDDING DAY</h2>
+    <p class="sk reveal">예식 안내</p>
+    <div class="split">
+      <div class="split-ph reveal"><img src="assets/img/07.webp" alt="반지를 낀 두 사람의 손" loading="lazy"></div>
+      <div class="dt reveal">
+        <p class="d" id="dDate"></p>
+        <p class="t" id="dTime"></p>
+        <div class="cal" id="cal" aria-label="예식 달력"></div>
+        <p class="place" id="dPlace"></p>
+        <p class="addr" id="dAddr"></p>
+        <div class="acts"><button class="btn" type="button" data-copy="address">주소 복사</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 지도·교통편 -->
+<section id="location">
+  <div class="wrap">
+    <h2 class="st reveal">LOCATION</h2>
+    <p class="sk reveal">오시는 길</p>
+    <div class="mapcols">
+      <div class="reveal">
+        <div class="map"><img src="assets/map/map.svg" alt="예식장 위치 안내 지도(예시)" loading="lazy"></div>
+        <div class="navs">
+          <a class="btn" id="navNaver" target="_blank" rel="noopener">네이버지도</a>
+          <a class="btn" id="navKakao" target="_blank" rel="noopener">카카오맵</a>
+          <a class="btn" id="navTmap">티맵</a>
+        </div>
+      </div>
+      <div class="trans reveal" id="transit"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. 마음 전하실 곳 -->
+<section id="account">
+  <div class="wrap">
+    <h2 class="st reveal">WITH HEART</h2>
+    <p class="sk reveal">마음 전하실 곳</p>
+    <div class="acc reveal" id="acc"></div>
+  </div>
+</section>
+
+<!-- 8. 공유하기 -->
+<section id="share">
+  <div class="wrap">
+    <h2 class="st reveal">SHARE</h2>
+    <p class="sk reveal">공유하기</p>
+    <div class="share-acts reveal">
+      <button class="btn fill" id="shareBtn" type="button">청첩장 공유하기</button>
+      <button class="btn" id="linkBtn" type="button">링크 복사</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="foot"></footer>
+
+<!-- 갤러리 확대 뷰어 -->
+<dialog class="lb" id="lb" aria-label="사진 크게 보기">
+  <button class="lb-x" type="button" aria-label="닫기">×</button>
+  <button class="lb-prev" type="button" aria-label="이전 사진">‹</button>
+  <img id="lbImg" alt="">
+  <button class="lb-next" type="button" aria-label="다음 사진">›</button>
+  <p class="lb-n" id="lbN"></p>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
